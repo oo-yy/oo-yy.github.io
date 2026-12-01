@@ -11,8 +11,8 @@
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">Oo</span> Oo 的博客</a>
-      <nav aria-label="主导航"><a href="index.html#posts">文章</a><a href="write.html" aria-current="page">写作</a></nav>
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">Oo</span>Oo 的博客<span class="brand-dot">.</span></a>
+      <nav aria-label="主导航"><a href="posts.html">文章</a><a href="write.html" aria-current="page">写作</a></nav>
       <button class="theme" type="button" data-theme-toggle hidden aria-label="切换至深色模式">月</button>
     </div>
   </header>
@@ -28,7 +28,7 @@
       <label id="existing-posts" hidden>编辑已有文章
         <select id="post-select"><option value="">选择文章</option></select>
       </label>
-      <p id="workspace-status" role="status">连接包含 index.html 和 posts 的 personal-blog 文件夹，即可直接读写文章。</p>
+      <p id="workspace-status" role="status">连接包含 posts.html 和 posts 的 personal-blog 文件夹，即可直接读写文章。</p>
     </section>
     <div class="writing-layout">
       <form id="post-form" class="writing-panel">
@@ -57,11 +57,11 @@
         </div>
         <details>
           <summary>手动导出文件</summary>
-          <p>将文章放入 posts，导出的首页放回博客根目录。新附件可逐个下载，放入根目录的 media 文件夹。</p>
-          <label>当前首页<input id="source-index" type="file" accept=".html,text/html"></label>
+          <p>将文章放入 posts，导出的文章列表放回博客根目录。新附件可逐个下载，放入根目录的 media 文件夹。</p>
+          <label>当前文章列表（posts.html）<input id="source-list" type="file" accept=".html,text/html"></label>
           <div class="writing-actions">
             <button type="button" id="download-post">下载文章</button>
-            <button type="button" id="download-index">下载更新后的首页</button>
+            <button type="button" id="download-list">下载更新后的文章列表</button>
           </div>
         </details>
         <p id="writing-status" role="status"></p>

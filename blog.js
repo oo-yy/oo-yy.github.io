@@ -56,7 +56,7 @@ if (progressBar || siteHeader) {
 /* ---------- 滚动淡入 ---------- */
 if ("IntersectionObserver" in window && !reducedMotion.matches) {
   const targets = [
-    ...document.querySelectorAll(".topics h1, .topic-grid li, .section-head, .post-list li, .sidebar .section, .article > *, footer")
+    ...document.querySelectorAll(".topics h1, .topic-grid li, .article > *")
   ];
   targets.forEach((el, index) => {
     el.classList.add("reveal");
@@ -98,96 +98,6 @@ if (typingEl && !reducedMotion.matches) {
   typingEl.textContent = "这里收集 Oo 的技术学习笔记和实践记录。";
 }
 
-/* ---------- Hero 数字滚动 ---------- */
-const stats = document.querySelector("[data-stats]");
-if (stats) {
-  const animateCount = el => {
-    const target = Number(el.dataset.count) || 0;
-    if (reducedMotion.matches) { el.textContent = target; return; }
-    const start = performance.now(), duration = 1400;
-    const step = now => {
-      const p = Math.min((now - start) / duration, 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  const statObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.querySelectorAll("[data-count]").forEach(animateCount);
-        statObserver.disconnect();
-      }
-    }
-  }, { threshold: 0.4 });
-  statObserver.observe(stats);
-}
-
-/* ---------- Hero 粒子 ---------- */
-const canvas = document.getElementById("hero-particles");
-if (canvas && !reducedMotion.matches) {
-  const ctx = canvas.getContext("2d");
-  let width, height, particles = [], raf;
-  const DPR = Math.min(window.devicePixelRatio || 1, 2);
-
-  function resize() {
-    const rect = canvas.parentElement.getBoundingClientRect();
-    width = rect.width; height = rect.height;
-    canvas.width = width * DPR; canvas.height = height * DPR;
-    canvas.style.width = `${width}px`; canvas.style.height = `${height}px`;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    const count = Math.min(48, Math.floor(width / 26));
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: Math.random() * 2 + 0.6,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      o: Math.random() * 0.5 + 0.2
-    }));
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, width, height);
-    const dark = document.documentElement.dataset.theme === "dark";
-    const dot = dark ? "221, 196, 225" : "99, 81, 106";
-    for (const p of particles) {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < -10) p.x = width + 10; if (p.x > width + 10) p.x = -10;
-      if (p.y < -10) p.y = height + 10; if (p.y > height + 10) p.y = -10;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${dot}, ${p.o})`;
-      ctx.fill();
-    }
-    // 距离近的粒子之间连线
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 110) {
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(${dot}, ${(1 - dist / 110) * 0.16})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-      }
-    }
-    raf = requestAnimationFrame(draw);
-  }
-
-  resize();
-  draw();
-  window.addEventListener("resize", () => { cancelAnimationFrame(raf); resize(); draw(); });
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) cancelAnimationFrame(raf);
-    else draw();
-  });
-}
-
 /* ---------- 分类卡片鼠标光斑 ---------- */
 document.querySelectorAll(".topic").forEach(card => {
   card.addEventListener("pointermove", event => {
@@ -197,15 +107,12 @@ document.querySelectorAll(".topic").forEach(card => {
   });
 });
 
-/* ---------- 文章列表：搜索 / 筛选 / 归档 ---------- */
+/* ---------- 文章目录 ---------- */
 const postList = document.querySelector("[data-post-list]");
-if (postList) {
-  const search = document.querySelector("[data-search]");
-  const category = document.querySelector("[data-category]");
-  const empty = document.querySelector("[data-empty]");
-  const status = document.querySelector("[data-results]");
-  const archive = document.querySelector("[data-archive]");
-  const posts = [...postList.children].map(item => ({
+const overview = document.querySelector("[data-post-overview]");
+
+function readPosts(list) {
+  return [...list.children].map(item => ({
     item,
     category: item.dataset.category,
     title: item.querySelector("h3").textContent,
@@ -213,33 +120,28 @@ if (postList) {
     time: item.querySelector("time"),
     searchText: [item.textContent, item.dataset.category, item.dataset.keywords].join(" ").toLowerCase()
   }));
-  const topics = [...document.querySelectorAll("[data-topic]")];
-  const totals = new Map();
-  for (const post of posts) {
-    totals.set(post.category, (totals.get(post.category) || 0) + 1);
-  }
-  for (const label of new Set([...topics.map(topic => topic.dataset.topic), ...totals.keys()])) {
-    category.add(new Option(label, label));
-  }
-  for (const topic of topics) {
-    const label = topic.dataset.topic;
-    const badge = topic.querySelector("[data-topic-count]");
-    badge.textContent = `${totals.get(label) || 0} 篇`;
-    badge.hidden = false;
-    topic.addEventListener("click", () => {
-      search.value = "";
-      category.value = label;
-      filterPosts();
-    });
-  }
+}
 
-  // Hero 统计数据根据真实文章数更新
-  if (stats) {
-    const counters = stats.querySelectorAll("[data-count]");
-    if (counters[0]) counters[0].dataset.count = posts.length;
-    if (counters[1]) counters[1].dataset.count = topics.length || new Set(posts.map(p => p.category)).size;
-    if (counters[2]) counters[2].dataset.count = new Set(posts.map(p => p.time.dateTime)).size;
+function categoryTotals(posts) {
+  const totals = new Map();
+  for (const post of posts) totals.set(post.category, (totals.get(post.category) || 0) + 1);
+  return totals;
+}
+
+if (postList) {
+  const posts = readPosts(postList);
+  const totals = categoryTotals(posts);
+  const search = document.querySelector("[data-search]");
+  const category = document.querySelector("select[data-category]");
+  const empty = document.querySelector("[data-empty]");
+  const status = document.querySelector("[data-results]");
+  const knownCategories = new Set([...category.options].map(option => option.value));
+  for (const label of totals.keys()) {
+    if (!knownCategories.has(label)) category.add(new Option(label, label));
   }
+  const url = new URL(location.href);
+  const initialCategory = url.searchParams.get("category");
+  if ([...category.options].some(option => option.value === initialCategory)) category.value = initialCategory;
 
   function filterPosts() {
     const query = search.value.toLowerCase().trim();
@@ -249,7 +151,10 @@ if (postList) {
       const matchesCategory = !category.value || category.value === post.category;
       const visible = matchesCategory && words.every(word => post.searchText.includes(word));
       post.item.hidden = !visible;
-      if (visible) count += 1;
+      if (visible) {
+        post.item.classList.add("is-visible");
+        count += 1;
+      }
     }
     empty.hidden = count > 0;
     if (!count) {
@@ -257,18 +162,21 @@ if (postList) {
         ? "这个分类暂时还没有文章。"
         : "没有找到符合条件的文章。试试其他关键词或分类。";
     }
-    for (const topic of topics) {
-      if (topic.dataset.topic === category.value) topic.setAttribute("aria-current", "true");
-      else topic.removeAttribute("aria-current");
-    }
     status.textContent = `${count} 篇文章符合条件`;
   }
 
   search.addEventListener("input", filterPosts);
-  category.addEventListener("change", filterPosts);
+  category.addEventListener("change", () => {
+    if (category.value) url.searchParams.set("category", category.value);
+    else url.searchParams.delete("category");
+    if (location.protocol !== "file:") history.replaceState(null, "", url);
+    filterPosts();
+  });
   document.querySelector("[data-filters]").hidden = false;
   filterPosts();
+}
 
+function renderArchive(archive, posts) {
   const years = new Map();
   const sorted = [...posts].sort((a, b) => b.time.dateTime.localeCompare(a.time.dateTime));
   for (const post of sorted) {
@@ -290,4 +198,40 @@ if (postList) {
     row.append(post.time.cloneNode(true), link);
     years.get(year).append(row);
   }
+}
+
+async function loadPostOverview() {
+  const response = await fetch("posts.html", { cache: "no-cache" });
+  if (!response.ok) throw new Error("文章目录加载失败");
+  const page = new DOMParser().parseFromString(await response.text(), "text/html");
+  const posts = readPosts(page.querySelector("[data-post-list]"));
+  const totals = categoryTotals(posts);
+
+  for (const topic of overview.querySelectorAll("[data-topic]")) {
+    const badge = topic.querySelector("[data-topic-count]");
+    badge.textContent = `${totals.get(topic.dataset.topic) || 0} 篇`;
+    badge.hidden = false;
+  }
+
+  const stats = overview.querySelector("[data-stats]");
+  if (stats) {
+    const categories = new Set([...page.querySelectorAll("select[data-category] option")]
+      .map(option => option.value).filter(Boolean));
+    for (const category of totals.keys()) categories.add(category);
+    const values = [posts.length, categories.size, new Set(posts.map(post => post.time.dateTime)).size];
+    stats.querySelectorAll("[data-count]").forEach((counter, index) => counter.textContent = values[index]);
+    stats.hidden = false;
+  }
+
+  if (overview.matches("[data-archive]") && posts.length) {
+    renderArchive(overview, posts);
+    document.querySelector(".archive-fallback").hidden = true;
+  }
+}
+
+if (overview && location.protocol !== "file:") loadPostOverview().catch(error => console.warn(error));
+
+const legacyPages = new Set(["#topics", "#posts", "#archive", "#about"]);
+if (document.querySelector(".hero") && legacyPages.has(location.hash)) {
+  location.replace(location.hash.slice(1) + ".html");
 }

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Oo 的个人博客，记录 Git、网页制作和动手实践。">
+  <meta name="theme-color" content="#faf7ef">
+  <title>归档 · Oo 的博客</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="blog.js" defer></script>
+</head>
+<body>
+  <div class="progress-bar" data-progress aria-hidden="true"></div>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">Oo</span>Oo 的博客<span class="brand-dot">.</span></a>
+      <nav aria-label="主导航">
+        <a href="topics.html">分类</a><a href="posts.html">文章</a><a href="archive.html" aria-current="page">归档</a><a href="about.html">关于</a><a href="write.html">写作</a><a href="https://github.com/oo-yy" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <button class="theme" type="button" data-theme-toggle hidden aria-label="切换至深色模式">月</button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap inner-page">
+        <section class="section archive" id="archive" aria-labelledby="archive-title">
+          <p class="section-label" aria-hidden="true">Archive</p>
+          <h1 id="archive-title">归档</h1>
+          <div data-archive data-post-overview></div>
+          <p class="archive-fallback"><a href="posts.html">浏览所有文章</a></p>
+        </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>Oo 的博客 · EST. 2026</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

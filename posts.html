@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Oo 的个人博客，记录 Git、网页制作和动手实践。">
+  <meta name="theme-color" content="#faf7ef">
+  <title>文章 · Oo 的博客</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="blog.js" defer></script>
+</head>
+<body>
+  <div class="progress-bar" data-progress aria-hidden="true"></div>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">Oo</span>Oo 的博客<span class="brand-dot">.</span></a>
+      <nav aria-label="主导航">
+        <a href="topics.html">分类</a><a href="posts.html" aria-current="page">文章</a><a href="archive.html">归档</a><a href="about.html">关于</a><a href="write.html">写作</a><a href="https://github.com/oo-yy" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <button class="theme" type="button" data-theme-toggle hidden aria-label="切换至深色模式">月</button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap inner-page">
+      <section class="section" id="posts" aria-labelledby="posts-title">
+        <div class="section-head">
+          <div>
+            <p class="section-label" aria-hidden="true">Posts</p>
+            <h1 id="posts-title">文章</h1>
+          </div>
+          <div class="filters" data-filters hidden>
+            <label><span class="visually-hidden">搜索文章</span><input type="search" placeholder="搜索标题、摘要或标签…" data-search></label>
+            <label><span class="visually-hidden">文章分类</span><select data-category><option value="">全部分类</option><option>问题记录</option><option>实践总结</option><option>开源探索</option><option>个人项目</option><option>学习笔记</option><option>随笔</option></select></label>
+          </div>
+        </div>
+        <p class="visually-hidden" data-results role="status"></p>
+        <p class="empty" data-empty hidden></p>
+        <ul class="post-list" data-post-list>
+          <li data-category="问题记录" data-keywords="Git，diff，暂存区"><a href="posts/post-2026-12-01-mx4n8rr8.html">
+            <div class="post-meta"><span>问题记录</span><time datetime="2026-12-01">2026.12.01</time></div>
+            <h3>为什么执行 git add 后，git diff 没有输出？</h3><p>##问题 我把博客文件加入暂存区后，运行 git diff，发现没有输出。 原因 git diff 默认查看还没暂存的改动。已经用 git add 选中的改动，要用 git dif</p>
+          </a></li>
+          <li data-category="实践总结" data-keywords="GitHub Pages push 部署 发布"><a href="posts/github-pages.html">
+            <div class="post-meta"><span>实践总结</span><time datetime="2026-11-30">2026.11.30</time></div>
+            <h3>用 Git 命令发布个人博客</h3><p>从准备仓库到启用 GitHub Pages，跑通第一次上线。</p>
+          </a></li>
+          <li data-category="学习笔记" data-keywords="Git 克隆 clone diff add commit 暂存"><a href="posts/first-commit.html">
+            <div class="post-meta"><span>学习笔记</span><time datetime="2026-11-30">2026.11.30</time></div>
+            <h3>从 clone 到第一次 commit</h3><p>练习克隆、查看差异和提交，弄清工作区与暂存区。</p>
+          </a></li>
+          <li data-category="随笔" data-keywords="写作 笔记"><a href="posts/hello-blog.html">
+            <div class="post-meta"><span>随笔</span><time datetime="2026-11-30">2026.11.30</time></div>
+            <h3>为什么给自己留一个写字的地方</h3><p>把容易忘掉的命令和碰到的问题，写成以后找得回来的笔记。</p>
+          </a></li>
+        </ul>
+      </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>Oo 的博客 · EST. 2026</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

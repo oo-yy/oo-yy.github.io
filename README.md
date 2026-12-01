@@ -18,14 +18,14 @@
 2. 点击 **导入 TXT / Markdown** 可载入已有正文。文件用 UTF-8 编码。点击 **添加图片或附件** 可选图片、PDF、Word（.docx）或 ZIP。图片会显示在文章末尾，其他文件会显示下载链接。Word 当作附件，若要导入正文可先把文字另存为 UTF-8 的 TXT。
 3. 点 **连接博客文件夹** 并选择整个 `personal-blog`，允许浏览器访问。连接后从下拉菜单选择已有文章，或点 **新建文章**。
 4. 点 **保存草稿** 可把文字留在这个浏览器中。刚选的附件需要一起保存到博客，或关闭页面后重新选择。
-5. 点 **保存到本地博客** 会更新文章和首页。新附件会放进 `media/`，分类、搜索和归档也会随首页更新。点导航里的 **文章** 检查结果。
-6. 如果浏览器无法授予文件夹权限，可展开 **手动导出文件**。选择当前的 `index.html`，下载文章和更新后的首页。将文章放进 `posts/`，首页放回项目根目录。新附件通过附件列表的 **下载附件** 按文件名放进 `media/`。也可以点 **导出 Markdown** 取走标题和正文。
+5. 点 **保存到本地博客** 会更新文章和文章列表。新附件会放进 `media/`，分类、搜索和归档也会随文章列表更新。点导航里的 **文章** 检查结果。
+6. 如果浏览器无法授予文件夹权限，可展开 **手动导出文件**。选择当前的 `posts.html`，下载文章和更新后的文章列表。将文章放进 `posts/`，文章列表放回项目根目录。新附件通过附件列表的 **下载附件** 按文件名放进 `media/`。也可以点 **导出 Markdown** 取走标题和正文。
 
 ### 用 GitHub 网页上线
 
-先确认 GitHub 上已有博客仓库和发布分支。本地保存后，在 GitHub 仓库 **Code** 页面选发布分支，使用 **Add file → Upload files**。上传改动的 `posts/文章名.html`、`index.html` 和新增的 `media/` 文件，保持原目录结构，再输入提交说明。若发布分支受保护，提交到新分支后通过 Pull Request 合并。Pages 部署成功后，从 **Settings → Pages → Visit site** 检查文章和附件。[GitHub 网页上传文档](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)
+先确认 GitHub 上已有博客仓库和发布分支。本地保存后，在 GitHub 仓库 **Code** 页面选发布分支，使用 **Add file → Upload files**。上传改动的 `posts/文章名.html`、`posts.html` 和新增的 `media/` 文件，保持原目录结构，再输入提交说明。若发布分支受保护，提交到新分支后通过 Pull Request 合并。Pages 部署成功后，从 **Settings → Pages → Visit site** 检查文章和附件。[GitHub 网页上传文档](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)
 
-如果网页上的首页已经有人改过，先把本地首页和远端版本核对一下，避免覆盖其他文章。你也可以使用 GitHub Desktop 的提交、推送按钮，或继续使用下面的 Git 命令。
+如果网页上的文章列表已经有人改过，先把本地文章列表和远端版本核对一下，避免覆盖其他文章。你也可以使用 GitHub Desktop 的提交、推送按钮，或继续使用下面的 Git 命令。
 
 ## 打开正确的终端目录
 
@@ -52,7 +52,7 @@ git --version
 ```powershell
 git init -b main
 git rev-parse --show-toplevel
-git add -- .nojekyll index.html style.css blog.js write.html write.js posts README.md
+git add -- .nojekyll index.html topics.html posts.html archive.html about.html style.css blog.js write.html write.js posts README.md
 if (Test-Path -LiteralPath 'media' -PathType Container) { git add -- media }
 git diff --staged --stat
 git commit -m "创建 Oo 的个人博客"
@@ -98,7 +98,7 @@ Copy-Item -LiteralPath 'posts/hello-blog.html' -Destination 'posts/git-diff-note
 
 文件名请选还没用过的。在编辑器打开新文件，修改浏览器标题 `<title>`、正文标题 `<h1>`、摘要、日期、分类和正文。分类可从 **问题记录、实践总结、开源探索、个人项目、学习笔记、随笔** 里选。
 
-打开首页的 `index.html`，在包含 `data-post-list` 的列表里加一项。这个示例放在列表靠前的位置，日期换成实际发布日期：
+打开文章页的 `posts.html`，在包含 `data-post-list` 的列表里加一项。这个示例放在列表靠前的位置，日期换成实际发布日期：
 
 ```html
 <li data-category="问题记录" data-keywords="Git diff 暂存区">
@@ -113,13 +113,13 @@ Copy-Item -LiteralPath 'posts/hello-blog.html' -Destination 'posts/git-diff-note
 </li>
 ```
 
-`href` 要与文件名完全一致，`data-category` 要与分类卡片上的名字一致。首页的计数和归档会从文章列表生成。用桌面快捷方式预览，点开新文章，并试一下分类和返回链接。
+`href` 要与文件名完全一致，`data-category` 要与分类卡片上的名字一致。首页的计数和归档会从文章列表生成。通过本地 HTTP 服务预览计数和归档，点开新文章，并试一下分类和返回链接。
 
 确认后提交并推送：
 
 ```powershell
 git status --short
-git add -- index.html posts/git-diff-note.html
+git add -- posts.html posts/git-diff-note.html
 git diff --staged --stat
 git diff --staged
 git commit -m "发布 git diff 问题记录"
@@ -138,7 +138,7 @@ git push
 ```
 
 3. 刷新本地文章，确认图片能显示。公开前检查截图是否包含账号凭据或个人信息。
-4. 把图片和引用它的文章一起加入提交。如果同时修改了首页文章列表，也把 `index.html` 加进去。
+4. 把图片和引用它的文章一起加入提交。如果同时修改了文章列表，也把 `posts.html` 加进去。
 
 ```powershell
 git add -- images/git-status.png posts/git-diff-note.html
