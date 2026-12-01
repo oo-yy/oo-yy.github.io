@@ -98,6 +98,119 @@ if (typingEl && !reducedMotion.matches) {
   typingEl.textContent = "这里收集 Oo 的技术学习笔记和实践记录。";
 }
 
+/* ---------- 封面标题：字母逐个浮现 ---------- */
+const heroTitle = document.querySelector(".hero-title");
+if (heroTitle && !reducedMotion.matches) {
+  let delay = 0.15;
+  const wrapText = text => {
+    const frag = document.createDocumentFragment();
+    for (const char of text) {
+      const span = document.createElement("span");
+      span.className = "letter";
+      span.textContent = char;
+      span.style.setProperty("--letter-delay", `${delay}s`);
+      delay += 0.09;
+      frag.append(span);
+    }
+    return frag;
+  };
+  for (const node of [...heroTitle.childNodes]) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      heroTitle.replaceChild(wrapText(node.textContent), node);
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      const text = node.textContent;
+      node.textContent = "";
+      node.append(wrapText(text));
+    }
+  }
+}
+
+/* ---------- 封面：鼠标视差 ---------- */
+const parallaxEl = document.querySelector("[data-parallax]");
+if (parallaxEl && !reducedMotion.matches && window.matchMedia("(pointer: fine)").matches) {
+  let px = 0, py = 0, cx = 0, cy = 0, parallaxRaf = null;
+  const render = () => {
+    cx += (px - cx) * 0.08;
+    cy += (py - cy) * 0.08;
+    parallaxEl.style.transform = `translate(${cx.toFixed(2)}px, ${cy.toFixed(2)}px)`;
+    if (Math.abs(px - cx) > 0.05 || Math.abs(py - cy) > 0.05) {
+      parallaxRaf = requestAnimationFrame(render);
+    } else {
+      parallaxRaf = null;
+    }
+  };
+  window.addEventListener("pointermove", event => {
+    px = (event.clientX / window.innerWidth - 0.5) * 16;
+    py = (event.clientY / window.innerHeight - 0.5) * 12;
+    if (!parallaxRaf) parallaxRaf = requestAnimationFrame(render);
+  }, { passive: true });
+}
+
+/* ---------- Hero 粒子 ---------- */
+const canvas = document.getElementById("hero-particles");
+if (canvas && !reducedMotion.matches) {
+  const ctx = canvas.getContext("2d");
+  let width, height, particles = [], raf;
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    width = rect.width; height = rect.height;
+    canvas.width = width * DPR; canvas.height = height * DPR;
+    canvas.style.width = `${width}px`; canvas.style.height = `${height}px`;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const count = Math.min(48, Math.floor(width / 26));
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2 + 0.6,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      o: Math.random() * 0.5 + 0.2
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    const dark = document.documentElement.dataset.theme === "dark";
+    const dot = dark ? "221, 196, 225" : "99, 81, 106";
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < -10) p.x = width + 10; if (p.x > width + 10) p.x = -10;
+      if (p.y < -10) p.y = height + 10; if (p.y > height + 10) p.y = -10;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${dot}, ${p.o})`;
+      ctx.fill();
+    }
+    // 距离近的粒子之间连线
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 110) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(${dot}, ${(1 - dist / 110) * 0.16})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    raf = requestAnimationFrame(draw);
+  }
+
+  resize();
+  draw();
+  window.addEventListener("resize", () => { cancelAnimationFrame(raf); resize(); draw(); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) cancelAnimationFrame(raf);
+    else draw();
+  });
+}
+
 /* ---------- 分类卡片鼠标光斑 ---------- */
 document.querySelectorAll(".topic").forEach(card => {
   card.addEventListener("pointermove", event => {
@@ -151,10 +264,7 @@ if (postList) {
       const matchesCategory = !category.value || category.value === post.category;
       const visible = matchesCategory && words.every(word => post.searchText.includes(word));
       post.item.hidden = !visible;
-      if (visible) {
-        post.item.classList.add("is-visible");
-        count += 1;
-      }
+      if (visible) count += 1;
     }
     empty.hidden = count > 0;
     if (!count) {
@@ -232,6 +342,8 @@ async function loadPostOverview() {
 if (overview && location.protocol !== "file:") loadPostOverview().catch(error => console.warn(error));
 
 const legacyPages = new Set(["#topics", "#posts", "#archive", "#about"]);
-if (document.querySelector(".hero") && legacyPages.has(location.hash)) {
+if (document.querySelector("[data-legacy-blog]")) {
+  location.replace(legacyPages.has(location.hash) ? location.hash.slice(1) + ".html" : "topics.html");
+} else if (document.querySelector(".cover-page") && legacyPages.has(location.hash)) {
   location.replace(location.hash.slice(1) + ".html");
 }

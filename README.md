@@ -19,7 +19,7 @@
 3. 点 **连接博客文件夹** 并选择整个 `personal-blog`，允许浏览器访问。连接后从下拉菜单选择已有文章，或点 **新建文章**。
 4. 点 **保存草稿** 可把文字留在这个浏览器中。刚选的附件需要一起保存到博客，或关闭页面后重新选择。
 5. 点 **保存到本地博客** 会更新文章和文章列表。新附件会放进 `media/`，分类、搜索和归档也会随文章列表更新。点导航里的 **文章** 检查结果。
-6. 如果浏览器无法授予文件夹权限，可展开 **手动导出文件**。选择当前的 `posts.html`，下载文章和更新后的文章列表。将文章放进 `posts/`，文章列表放回项目根目录。新附件通过附件列表的 **下载附件** 按文件名放进 `media/`。也可以点 **导出 Markdown** 取走标题和正文。
+6. 如果浏览器无法授予文件夹权限，可展开 **手动导出文件**。选择当前的 `posts.html`，下载文章和更新后的列表。将文章放进 `posts/`，文章列表放回项目根目录。新附件通过附件列表的 **下载附件** 按文件名放进 `media/`。也可以点 **导出 Markdown** 取走标题和正文。
 
 ### 用 GitHub 网页上线
 
@@ -52,7 +52,7 @@ git --version
 ```powershell
 git init -b main
 git rev-parse --show-toplevel
-git add -- .nojekyll index.html topics.html posts.html archive.html about.html style.css blog.js write.html write.js posts README.md
+git add -- .nojekyll index.html topics.html posts.html archive.html about.html blog.html style.css blog.js write.html write.js posts README.md
 if (Test-Path -LiteralPath 'media' -PathType Container) { git add -- media }
 git diff --staged --stat
 git commit -m "创建 Oo 的个人博客"
@@ -113,7 +113,7 @@ Copy-Item -LiteralPath 'posts/hello-blog.html' -Destination 'posts/git-diff-note
 </li>
 ```
 
-`href` 要与文件名完全一致，`data-category` 要与分类卡片上的名字一致。首页的计数和归档会从文章列表生成。通过本地 HTTP 服务预览计数和归档，点开新文章，并试一下分类和返回链接。
+`href` 要与文件名完全一致，`data-category` 要与分类卡片上的名字一致。首页的计数和归档会从文章列表生成。用桌面快捷方式预览，点开新文章，并试一下分类和返回链接。
 
 确认后提交并推送：
 

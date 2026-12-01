@@ -4,7 +4,7 @@ const form = document.querySelector("#post-form");
 const preview = document.querySelector("#post-preview");
 const message = document.querySelector("#writing-status");
 const save = document.querySelector("#save-post");
-const sourceList = document.querySelector("#source-list");
+const sourceIndex = document.querySelector("#source-index");
 const connect = document.querySelector("#connect-blog");
 const newPostButton = document.querySelector("#new-post");
 const workspaceStatus = document.querySelector("#workspace-status");
@@ -167,8 +167,8 @@ function articleFile(post) {
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">Oo</span> Oo 的博客</a>
-      <nav aria-label="主导航"><a href="../topics.html">分类</a><a href="../posts.html">文章</a><a href="../write.html">写作</a></nav>
+      <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">Oo</span>Oo 的博客<span class="brand-dot">.</span></a>
+      <nav aria-label="主导航"><a href="../index.html">首页</a><a href="../topics.html">分类</a><a href="../posts.html">文章</a><a href="../write.html">写作</a></nav>
       <button class="theme" type="button" data-theme-toggle hidden aria-label="切换至深色模式">月</button>
     </div>
   </header>
@@ -185,16 +185,16 @@ ${articleContent(post)}
 `;
 }
 
-function readPostList(source) {
+function readIndex(source) {
   if (source.split(listMarker).length !== 2) throw new Error("请使用 Oo 博客当前的 posts.html。");
   const page = new DOMParser().parseFromString(source, "text/html");
   const list = page.querySelector("[data-post-list]");
-  if (!list) throw new Error("找不到可更新的文章条目列表。");
+  if (!list) throw new Error("找不到可更新的文章条目。");
   return { page, list };
 }
 
-function updatePostList(source, post, replaceExisting = false) {
-  const { list } = readPostList(source);
+function updateIndex(source, post, replaceExisting = false) {
+  const { list } = readIndex(source);
   const href = `posts/${post.slug}.html`;
   const exists = [...list.querySelectorAll("a")].some(link => link.getAttribute("href") === href);
   const card = `<li data-category="${escapeHtml(post.category)}" data-keywords="${escapeHtml(post.keywords || "")}"><a href="${href}">
@@ -212,15 +212,6 @@ function updatePostList(source, post, replaceExisting = false) {
   if (exists) return source;
   if (replaceExisting) throw new Error("文章列表已移除这篇文章，请重新连接博客文件夹。");
   return source.replace(listMarker, () => `${listMarker}\n          ${card}`);
-}
-
-async function postListFile(directory) {
-  try {
-    return await directory.getFileHandle("posts.html");
-  } catch (error) {
-    if (error.name !== "NotFoundError") throw error;
-    return directory.getFileHandle("index.html");
-  }
 }
 
 async function readFile(handle) {
@@ -264,10 +255,10 @@ async function saveMedia(directory, pending) {
 }
 
 async function saveToFolder(folder, post, original, pending = []) {
-  const listFile = await postListFile(folder);
+  const index = await folder.getFileHandle("posts.html");
   const posts = await folder.getDirectoryHandle("posts");
-  const source = await readFile(listFile);
-  const updated = updatePostList(source, post, Boolean(original));
+  const source = await readFile(index);
+  const updated = updateIndex(source, post, Boolean(original));
   const content = articleFile(post);
   const filename = post.slug + ".html";
   const target = await findFile(posts, filename);
@@ -287,8 +278,8 @@ async function saveToFolder(folder, post, original, pending = []) {
   if (current !== content) await writeFile(target || await posts.getFileHandle(filename, { create: true }), content);
   if (original) original.source = content;
   if (updated !== source) {
-    if (await readFile(listFile) !== source) throw new Error("文章列表刚被修改。文章文件已保存，使用同一文件名重试即可补上文章列表。");
-    await writeFile(listFile, updated);
+    if (await readFile(index) !== source) throw new Error("文章列表刚被修改。文章文件已保存，使用同一文件名重试即可补上列表。");
+    await writeFile(index, updated);
   }
   return filename;
 }
@@ -400,9 +391,9 @@ function parseArticle(source, tab) {
 }
 
 async function loadWorkspace(candidate) {
-  const source = await readFile(await postListFile(candidate));
+  const source = await readFile(await candidate.getFileHandle("posts.html"));
   const posts = await candidate.getDirectoryHandle("posts");
-  const { page, list } = readPostList(source);
+  const { page, list } = readIndex(source);
   const tabs = new Map();
   for (const item of list.children) {
     const link = item.querySelector("a");
@@ -416,7 +407,7 @@ async function loadWorkspace(candidate) {
     });
   }
   const categories = [...new Set([
-    ...[...page.querySelectorAll("[data-category] option, [data-topic]")].map(element => element.dataset.topic || element.value).filter(Boolean),
+    ...[...page.querySelectorAll("select[data-category] option")].map(option => option.value).filter(Boolean),
     ...[...tabs.values()].map(tab => tab.category).filter(Boolean)
   ])];
   const select = form.elements.category;
@@ -635,23 +626,23 @@ document.querySelector("#download-post").addEventListener("click", () => {
   message.textContent = "请把下载的文章 HTML 放到博客的 posts 文件夹。";
 });
 
-document.querySelector("#download-list").addEventListener("click", async () => {
+document.querySelector("#download-index").addEventListener("click", async () => {
   const post = getValidPost();
   if (!post) return;
-  const file = sourceList.files[0];
+  const file = sourceIndex.files[0];
   if (!file) {
-    message.textContent = "请先选择当前博客的 posts.html。";
+    message.textContent = "请先选择博客目前的 posts.html。";
     return;
   }
   try {
     const source = await file.text();
-    const updated = updatePostList(source, post, Boolean(editing));
+    const updated = updateIndex(source, post, Boolean(editing));
     if (updated === source && !editing) {
       message.textContent = "文章列表已使用这个文件名。新文章请换一个文件名。";
       return;
     }
-    download(sourceList.files[0].name === "index.html" ? "index.html" : "posts.html", updated);
-    message.textContent = "请用下载的列表文件替换博客根目录里的同名文件。";
+    download("posts.html", updated);
+    message.textContent = "请用下载的 posts.html 替换博客根目录中的同名文件。";
   } catch (error) {
     message.textContent = error.message;
   }
