@@ -56,7 +56,7 @@ if (progressBar || siteHeader) {
 /* ---------- 滚动淡入 ---------- */
 if ("IntersectionObserver" in window && !reducedMotion.matches) {
   const targets = [
-    ...document.querySelectorAll(".topics h1, .topic-grid li, .article > *")
+    ...document.querySelectorAll(".article > *")
   ];
   targets.forEach((el, index) => {
     el.classList.add("reveal");
@@ -316,6 +316,24 @@ async function loadPostOverview() {
   const page = new DOMParser().parseFromString(await response.text(), "text/html");
   const posts = readPosts(page.querySelector("[data-post-list]"));
   const totals = categoryTotals(posts);
+  const recent = overview.querySelector("[data-recent-posts]");
+  if (recent && posts.length) {
+    const latest = [...posts].sort((a, b) => b.time.dateTime.localeCompare(a.time.dateTime)).slice(0, 3);
+    for (const post of latest) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      const label = document.createElement("span");
+      const title = document.createElement("h3");
+      label.textContent = post.category;
+      title.textContent = post.title;
+      link.href = post.link;
+      link.append(label, post.time.cloneNode(true), title);
+      item.append(link);
+      recent.append(item);
+    }
+    recent.hidden = false;
+    overview.querySelector(".overview-fallback").hidden = true;
+  }
 
   for (const topic of overview.querySelectorAll("[data-topic]")) {
     const badge = topic.querySelector("[data-topic-count]");
@@ -342,8 +360,9 @@ async function loadPostOverview() {
 if (overview && location.protocol !== "file:") loadPostOverview().catch(error => console.warn(error));
 
 const legacyPages = new Set(["#topics", "#posts", "#archive", "#about"]);
-if (document.querySelector("[data-legacy-blog]")) {
-  location.replace(legacyPages.has(location.hash) ? location.hash.slice(1) + ".html" : "topics.html");
-} else if (document.querySelector(".cover-page") && legacyPages.has(location.hash)) {
+if (
+  (document.querySelector(".cover-page") || document.querySelector(".overview"))
+  && legacyPages.has(location.hash)
+) {
   location.replace(location.hash.slice(1) + ".html");
 }
