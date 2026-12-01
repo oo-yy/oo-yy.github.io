@@ -9,8 +9,9 @@
   <script src="blog.js" defer></script>
 </head>
 <body>
+  <div class="progress-bar" data-progress aria-hidden="true"></div>
   <a class="skip" href="#main">跳到正文</a>
-  <header class="site-header">
+  <header class="site-header" data-header>
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-current="page"><span class="mark" aria-hidden="true">Oo</span> Oo 的博客</a>
       <nav aria-label="主导航">
@@ -19,6 +20,26 @@
       <button class="theme" type="button" data-theme-toggle hidden aria-label="切换至深色模式">月</button>
     </div>
   </header>
+
+  <section class="hero">
+    <div class="hero-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+    <canvas id="hero-particles" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="hero-kicker">持续写作中 · Git / 网页 / 动手实践</span>
+      <h1>把学过的东西，<br>写成<span class="gradient-text">找得回来的笔记</span>。</h1>
+      <p class="hero-typed"><span data-typing></span><span class="typing-caret" aria-hidden="true"></span></p>
+      <div class="hero-actions">
+        <a class="hero-btn primary" href="#posts">开始阅读 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="hero-btn ghost" href="write.html">写一篇笔记</a>
+      </div>
+      <div class="hero-stats" data-stats>
+        <div class="hero-stat"><b data-count="4">0</b><span>篇笔记</span></div>
+        <div class="hero-stat"><b data-count="6">0</b><span>个分类</span></div>
+        <div class="hero-stat"><b data-count="2">0</b><span>天写作记录</span></div>
+      </div>
+    </div>
+  </section>
+
   <main id="main" class="wrap">
     <section class="section topics" id="topics" aria-labelledby="topics-title">
       <h1 id="topics-title">文章分类</h1>
