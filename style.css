@@ -391,3 +391,135 @@ code { font-family: var(--mono); }
   .hero-stats { gap: 1.1rem; }
 }
 @media (max-width: 23rem) { .topic-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* 公开首页视觉主题 */
+body:has(.hero-kicker) {
+  --paper: #f3f1eb;
+  --panel: #fcfbf7;
+  --ink: #303c36;
+  --muted: #535e57;
+  --line: #d8d8ce;
+  --accent: #435e50;
+  --accent-2: #748d7a;
+  --accent-3: #a47c73;
+  --soft: #e9ede4;
+  --button-ink: #fffdf8;
+  --glow: #748d7a38;
+  --shadow: 0 8px 22px -14px #3b4c3875;
+  --shadow-lg: 0 12px 26px -15px #3b4c3870;
+  --hero-panel: #e9ece2;
+  --hero-stat-panel: #f7f8f0;
+  background: var(--paper);
+  color: var(--ink);
+}
+:root[data-theme="dark"] body:has(.hero-kicker) {
+  --paper: #202622;
+  --panel: #292f2a;
+  --ink: #eeeee6;
+  --muted: #c2cbbf;
+  --line: #49554b;
+  --accent: #c5d5c4;
+  --accent-2: #9cb39c;
+  --accent-3: #c1a298;
+  --soft: #353e35;
+  --button-ink: #233029;
+  --glow: #a4b8a22b;
+  --hero-panel: #29362d;
+  --hero-stat-panel: #333e33;
+}
+:where(body:has(.hero-kicker)) .wrap { width: min(68rem, calc(100% - 3rem)); }
+:where(body:has(.hero-kicker)) .site-header {
+  background: var(--paper); border-bottom-color: var(--line);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+:where(body:has(.hero-kicker)) .brand .mark,
+:where(body:has(.hero-kicker)) .progress-bar,
+:where(body:has(.hero-kicker)) nav a::after,
+:where(body:has(.hero-kicker)) .footer-inner a::after { background: var(--accent); }
+:where(body:has(.hero-kicker)) .theme { background: var(--panel); border-color: var(--line); }
+
+.hero:has(.hero-kicker) {
+  width: min(68rem, calc(100% - 3rem)); margin: clamp(1rem, 3vw, 2rem) auto 0;
+  padding: clamp(1.2rem, 4vw, 2.65rem);
+  border: 1px solid var(--line); border-radius: 1.15rem;
+  background: var(--hero-panel);
+}
+.hero:has(.hero-kicker) > .wrap {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(12rem, .85fr);
+  column-gap: clamp(1.2rem, 4vw, 3.5rem); width: 100%; align-items: center;
+}
+.hero:has(.hero-kicker) > .wrap > :not(.hero-stats) { grid-column: 1; }
+.hero:has(.hero-kicker) .hero-blobs { display: none; }
+.hero:has(.hero-kicker) #hero-particles { opacity: .13; }
+.hero-kicker { justify-self: start; margin-bottom: .75rem; padding: .28rem .7rem; background: var(--hero-stat-panel); }
+.hero-kicker::before { background: var(--accent-2); animation: none; }
+.hero:has(.hero-kicker) h1 {
+  max-width: none; font-size: clamp(1.75rem, 4vw, 2.75rem);
+  line-height: 1.27; letter-spacing: -.045em; text-wrap: balance;
+}
+.hero:has(.hero-kicker) h1 .gradient-text {
+  color: var(--accent); background: none;
+  -webkit-background-clip: border-box; background-clip: border-box; animation: none;
+}
+.hero:has(.hero-kicker) .hero-typed { margin-top: .75rem; font-size: 1rem; }
+.hero:has(.hero-kicker) .hero-actions { margin-top: 1.2rem; gap: .6rem; }
+.hero:has(.hero-kicker) .hero-btn { border-radius: .48rem; padding: .52rem .85rem; }
+.hero:has(.hero-kicker) .hero-btn.primary { background: var(--accent); box-shadow: none; }
+.hero:has(.hero-kicker) .hero-btn.ghost { background: var(--hero-stat-panel); }
+.hero:has(.hero-kicker) .hero-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.hero:has(.hero-kicker) .hero-btn .arrow { display: none; }
+
+.hero:has(.hero-kicker) .hero-stats {
+  grid-column: 2; grid-row: 1 / span 4; display: grid; gap: 0;
+  margin: 0; padding: .3rem 1rem; min-width: 0;
+  border: 1px solid var(--line); border-radius: .82rem; background: var(--hero-stat-panel);
+}
+.hero:has(.hero-kicker) .hero-stat { display: flex; align-items: baseline; gap: .72rem; padding: .55rem 0; }
+.hero:has(.hero-kicker) .hero-stat + .hero-stat { border-top: 1px solid var(--line); }
+.hero:has(.hero-kicker) .hero-stat b {
+  min-width: 1.4em; font-family: var(--mono); font-size: 1.55rem; font-variant-numeric: tabular-nums;
+  color: var(--accent); background: none;
+}
+
+:where(body:has(.hero-kicker)) .topics { padding-block: 1.65rem 1.9rem; }
+:where(body:has(.hero-kicker)) .topic-grid { gap: .85rem; }
+:where(body:has(.hero-kicker)) .topic {
+  min-height: 7.9rem; padding: .85rem 1rem;
+  border-radius: .83rem; border-color: color-mix(in srgb, var(--topic-ink) 22%, var(--topic-bg));
+}
+:where(body:has(.hero-kicker)) .topic:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+:where(body:has(.hero-kicker)) .topic[aria-current] {
+  transform: none; box-shadow: inset 0 0 0 1px var(--topic-ink);
+}
+:where(body:has(.hero-kicker)) .topic:hover h2 { transform: none; }
+:where(body:has(.hero-kicker)) .topic p { font-size: .93rem; }
+:where(body:has(.hero-kicker)) .topic-count { font-variant-numeric: tabular-nums; }
+:where(body:has(.hero-kicker)) .reading-layout { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+:where(body:has(.hero-kicker)) .post-list { gap: .7rem; }
+:where(body:has(.hero-kicker)) .post-list a { padding: .89rem 1.05rem; border-radius: .78rem; }
+:where(body:has(.hero-kicker)) .post-list a::before { width: 3px; background: var(--accent-2); }
+:where(body:has(.hero-kicker)) .post-list a:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+:where(body:has(.hero-kicker)) .post-meta time { margin-left: auto; font-variant-numeric: tabular-nums; }
+:where(body:has(.hero-kicker)) .sidebar .section { padding: 1.05rem; }
+:where(body:has(.hero-kicker)) .sidebar .section:hover { transform: none; }
+:where(body:has(.hero-kicker)) .about-mark { animation: none; }
+
+@media (max-width: 46rem) {
+  .hero:has(.hero-kicker) > .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero:has(.hero-kicker) .hero-stats {
+    grid-column: 1; grid-row: auto; grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: .95rem; padding: .2rem .25rem;
+  }
+  .hero:has(.hero-kicker) .hero-stat { display: grid; gap: .2rem; padding: .55rem .2rem; text-align: center; }
+  .hero:has(.hero-kicker) .hero-stat + .hero-stat { border-top: 0; border-left: 1px solid var(--line); }
+  .hero:has(.hero-kicker) .hero-stat span { font-size: .78rem; }
+}
+@media (max-width: 40rem) {
+  :where(body:has(.hero-kicker)) .wrap, .hero:has(.hero-kicker) { width: calc(100% - 2rem); }
+  .hero:has(.hero-kicker) > .wrap { width: 100%; }
+  :where(body:has(.hero-kicker)) .header-inner nav { order: 2; width: 100%; flex-wrap: wrap; gap: .4rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero:has(.hero-kicker) :is(.hero-kicker, h1, .hero-typed, .typing-caret, .hero-actions, .hero-stats) { animation: none; }
+  :where(body:has(.hero-kicker)) :is(.topic, .post-list a, .hero-btn):hover { transform: none; transition: none; }
+}
