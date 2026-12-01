@@ -540,10 +540,12 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
 .topic-grid > :nth-child(5) { --topic-shade: 30%; }
 .topic-grid > :nth-child(6) { --topic-shade: 36%; }
 .content-main .topic {
-  background: color-mix(in srgb, var(--surface), var(--green) var(--topic-shade, 6%));
+  --topic-base: color-mix(in srgb, var(--surface), var(--green) var(--topic-shade, 6%));
+  --topic-fade: color-mix(in srgb, var(--topic-base) 45%, var(--surface));
+  background: linear-gradient(108deg, var(--topic-base) 0%, var(--topic-base) 17%, var(--topic-fade) 100%);
 }
 .topic-grid > :first-child .topic {
-  background: color-mix(in srgb, var(--surface) 86%, var(--accent));
+  --topic-base: color-mix(in srgb, var(--surface) 86%, var(--accent));
 }
 .content-main .topic p { color: var(--ink); opacity: 1; }
 .content-main .topic:is(:hover, :focus-visible) { border-color: var(--green); }
