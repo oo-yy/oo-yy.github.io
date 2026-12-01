@@ -531,3 +531,38 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
 .overview-links span { font-size: .9rem; color: var(--muted); }
 .content-main .topic-count { color: var(--green); background: var(--green-soft); padding: .22rem .55rem; border-radius: .35rem; }
 @media (max-width: 42rem) { .overview-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- 分类色阶 ---------- */
+.topic-grid > :nth-child(1) { --topic-shade: 6%; }
+.topic-grid > :nth-child(2) { --topic-shade: 12%; }
+.topic-grid > :nth-child(3) { --topic-shade: 18%; }
+.topic-grid > :nth-child(4) { --topic-shade: 24%; }
+.topic-grid > :nth-child(5) { --topic-shade: 30%; }
+.topic-grid > :nth-child(6) { --topic-shade: 36%; }
+.content-main .topic {
+  background: color-mix(in srgb, var(--surface), var(--green) var(--topic-shade, 6%));
+}
+.content-main .topic p { color: var(--ink); opacity: 1; }
+.content-main .topic:is(:hover, :focus-visible) { border-color: var(--green); }
+.content-main .topic-count {
+  background: color-mix(in srgb, var(--surface) 83%, transparent);
+  color: var(--ink);
+}
+
+/* ---------- 关于 ---------- */
+.about-page { max-width: 58rem; }
+.about-intro { padding-bottom: clamp(1.6rem, 5vw, 3.2rem); border-bottom: 1px solid var(--line); }
+.about-intro p:last-child { max-width: 44rem; margin-top: .95rem; color: var(--muted); }
+.about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 6vw, 4rem); padding-block: clamp(1.5rem, 5vw, 3rem); }
+.about-page h2 { font: 600 1.4rem/1.4 var(--font-serif); }
+.about-section p, .about-reading p { margin-top: .7rem; color: var(--muted); }
+.about-notes { display: grid; gap: .6rem; margin: .7rem 0 0; }
+.about-notes div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; }
+.about-notes dt { color: var(--accent-ink); font-weight: 700; }
+.about-notes dd { margin: 0; color: var(--muted); }
+.about-reading { padding: clamp(1rem, 4vw, 1.6rem); border: 1px solid var(--line); border-radius: .6rem; background: var(--surface); }
+.about-reading ul { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: .8rem 0 0; padding: 0; list-style: none; }
+.about-reading a { color: var(--accent-ink); text-underline-offset: .2em; }
+@media (max-width: 42rem) {
+  .about-grid { grid-template-columns: minmax(0, 1fr); }
+}

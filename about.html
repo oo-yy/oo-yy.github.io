@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=overview">
+  <link rel="stylesheet" href="style.css?v=about-topics">
   <script src="blog.js?v=overview" defer></script>
 </head>
 <body class="content-page">
@@ -25,11 +25,38 @@
     </div>
   </header>
 
-  <main id="main" class="wrap content-main">
-        <section class="section about" id="about" aria-labelledby="about-title">
-          <span class="about-mark" aria-hidden="true">Oo</span>
-          <div><h1 id="about-title">关于这个博客</h1><p>这里收集 Oo 的技术学习笔记和实践记录。从一次提交、一张网页、一个小问题写起。</p></div>
-        </section>
+  <main id="main" class="wrap content-main about-page">
+    <header class="about-intro">
+      <p class="section-label" aria-hidden="true">About</p>
+      <h1>关于这个博客</h1>
+      <p>我是 Oo。这里收集我的技术学习笔记和实践记录。从一次提交、一张网页、一个小问题写起。</p>
+    </header>
+
+    <div class="about-grid">
+      <section class="about-section" aria-labelledby="about-why">
+        <h2 id="about-why">为什么写下来</h2>
+        <p>刚解决一个问题时，我总觉得自己会记得。隔一段时间再碰到，常常只记得用过某个命令，却想不起当时为什么这样做。所以我把问题、试过的办法和最后的结果一起记下来，方便下次找到。</p>
+      </section>
+
+      <section class="about-section" aria-labelledby="about-notes">
+        <h2 id="about-notes">这里记些什么</h2>
+        <dl class="about-notes">
+          <div><dt>学习笔记</dt><dd>Git、网页制作，以及动手练习时刚弄明白的知识。</dd></div>
+          <div><dt>问题记录</dt><dd>遇到的报错、排查时走过的弯路和最后的解决办法。</dd></div>
+          <div><dt>实践总结</dt><dd>做完一个小项目或一次部署后，回头整理流程和经验。</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <section class="about-reading" aria-labelledby="about-start">
+      <h2 id="about-start">从哪里开始读</h2>
+      <p>想看看这个博客是怎么开始的，可以先读下面两篇。也可以按主题慢慢逛。</p>
+      <ul>
+        <li><a href="posts/hello-blog.html">为什么给自己留一个写字的地方</a></li>
+        <li><a href="posts/github-pages.html">用 Git 命令发布个人博客</a></li>
+        <li><a href="topics.html">浏览全部分类</a></li>
+      </ul>
+    </section>
   </main>
   <footer><div class="wrap footer-inner"><span>Oo 的博客 · EST. 2026</span><a href="#main">回到顶部 ↑</a></div></footer>
 </body>
