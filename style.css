@@ -533,17 +533,17 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
 @media (max-width: 42rem) { .overview-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- 分类色阶 ---------- */
-.topic-grid > :nth-child(1) { --topic-lavender: #eee2fa; --topic-dark: #33253f; }
-.topic-grid > :nth-child(2) { --topic-lavender: #e8d8f8; --topic-dark: #3b2a49; }
-.topic-grid > :nth-child(3) { --topic-lavender: #e2cef5; --topic-dark: #422f53; }
-.topic-grid > :nth-child(4) { --topic-lavender: #dbc3f2; --topic-dark: #4a345e; }
-.topic-grid > :nth-child(5) { --topic-lavender: #d4b7ee; --topic-dark: #513a68; }
-.topic-grid > :nth-child(6) { --topic-lavender: #cdabea; --topic-dark: #594072; }
+.topic-grid > :nth-child(1) { --topic-lavender: #ece4f3; --topic-dark: #33253f; }
+.topic-grid > :nth-child(2) { --topic-lavender: #e8deef; --topic-dark: #3b2a49; }
+.topic-grid > :nth-child(3) { --topic-lavender: #e3d8eb; --topic-dark: #422f53; }
+.topic-grid > :nth-child(4) { --topic-lavender: #ded2e7; --topic-dark: #4a345e; }
+.topic-grid > :nth-child(5) { --topic-lavender: #d9cce3; --topic-dark: #513a68; }
+.topic-grid > :nth-child(6) { --topic-lavender: #d4c5df; --topic-dark: #594072; }
 .content-main .topic {
-  --topic-bg: var(--topic-lavender, #eee2fa);
-  --topic-text: #39234e;
-  --topic-accent: #5d3d7e;
-  --topic-badge: #f6edff;
+  --topic-bg: var(--topic-lavender, #ece4f3);
+  --topic-text: #3c3047;
+  --topic-accent: #644e73;
+  --topic-badge: #f4edf8;
   background: var(--topic-bg);
   color: var(--topic-text);
   border-color: color-mix(in srgb, var(--topic-bg) 78%, var(--topic-accent));
