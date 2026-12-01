@@ -196,7 +196,7 @@ nav a:hover::after, .footer-inner a:hover::after { transform: scaleX(1); }
 
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
+  to { opacity: 1; transform: none; }
 }
 
 /* ---------- 滚动淡入 ---------- */
@@ -395,14 +395,13 @@ code { font-family: var(--mono); }
   flex: 1; display: flex; align-items: center;
   padding-block: clamp(2rem, 6vw, 4rem);
 }
-.hero-inner { will-change: transform; }
 #hero-particles { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 
 /* 标题字母逐个浮现 */
 .cover-page .hero-title { animation: none; }
 .hero-title .letter {
   display: inline-block;
-  animation: letter-in .9s cubic-bezier(.22, .61, .36, 1) both;
+  animation: letter-in .9s cubic-bezier(.22, .61, .36, 1) backwards;
   animation-delay: var(--letter-delay, 0s);
 }
 @keyframes letter-in {
@@ -480,7 +479,7 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
 }
 
 /* ---------- 封面动效 ---------- */
-.cover-page .hero::after { top: -9rem; right: 3%; filter: blur(20px); }
+.cover-page .hero::after { top: -9rem; right: 3%; filter: blur(12px); }
 .cover-motion {
   position: absolute;
   z-index: -1;
@@ -488,7 +487,7 @@ nav a[aria-current="page"]::after { transform: scaleX(1); }
   width: clamp(16rem, 34vw, 28rem);
   aspect-ratio: 1;
   inset: 50% max(4%, calc((100% - 65rem) / 2)) auto auto;
-  transform: translateY(-50%);
+  translate: 0 -50%;
   color: var(--accent);
   background: radial-gradient(circle, var(--accent-light), transparent 67%);
 }
