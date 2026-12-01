@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用一个 README 的改动练习 Git 克隆、查看差异和提交。">
+  <title>从 clone 到第一次 commit · Oo 的博客</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">Oo</span> Oo 的博客</a>
+      <nav aria-label="主导航"><a href="../index.html#topics">分类</a><a href="../index.html#posts">文章</a><a href="../index.html#archive">归档</a><a href="../index.html#about">关于</a><a href="../write.html">写作</a></nav>
+      <button class="theme" type="button" data-theme-toggle hidden aria-label="切换至深色模式">月</button>
+    </div>
+  </header>
+  <main class="wrap article">
+    <a class="back" href="../index.html#posts">返回文章列表</a>
+    <article>
+      <div class="post-meta"><span>学习笔记</span><time datetime="2026-11-30">2026.11.30</time></div>
+      <h1>从 clone 到第一次 commit</h1>
+      <p>找一个你可以修改的练习仓库，只改一行 README。目标是亲眼看见同一处改动怎样从工作区进入暂存区，最后进入提交历史。</p>
+      <h2>把项目克隆到电脑</h2>
+      <p>把下面的地址换成练习仓库的克隆地址，再进入下载下来的项目目录。这里用 <code>demo</code> 做例子。</p>
+      <pre><code>git clone https://github.com/USERNAME/demo.git
+cd demo
+git status</code></pre>
+      <h2>检查准备提交的内容</h2>
+      <p>打开仓库已有的 <code>README.md</code>，改一行并保存。先用 <code>git diff</code> 看还没暂存的改动，再用 <code>git add</code> 选中这个文件。最后用 <code>git diff --staged</code> 确认要提交的内容。</p>
+      <pre><code>git diff -- README.md
+git add README.md
+git diff --staged</code></pre>
+      <h2>创建提交并查看历史</h2>
+      <pre><code>git commit -m "补充 README 说明"
+git log -1 --oneline</code></pre>
+      <p><code>git log</code> 显示的新记录保存在本地。如果这个分支需要上传到 GitHub，可以接着执行 <code>git push</code>。</p>
+    </article>
+  </main>
+  <footer><div class="wrap">Oo 的博客</div></footer>
+</body>
+</html>

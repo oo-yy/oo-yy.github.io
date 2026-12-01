@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用 Git 和 GitHub Pages 发布一个静态博客。">
+  <title>用 Git 命令发布个人博客 · Oo 的博客</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../blog.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">Oo</span> Oo 的博客</a>
+      <nav aria-label="主导航"><a href="../index.html#topics">分类</a><a href="../index.html#posts">文章</a><a href="../index.html#archive">归档</a><a href="../index.html#about">关于</a><a href="../write.html">写作</a></nav>
+      <button class="theme" type="button" data-theme-toggle hidden aria-label="切换至深色模式">月</button>
+    </div>
+  </header>
+  <main class="wrap article">
+    <a class="back" href="../index.html#posts">返回文章列表</a>
+    <article>
+      <div class="post-meta"><span>实践总结</span><time datetime="2026-11-30">2026.11.30</time></div>
+      <h1>用 Git 命令发布个人博客</h1>
+      <p>用浏览器打开 <code>index.html</code>，先确认本地首页和文章都能打开。接下来把网站文件推到 GitHub，交给 GitHub Pages 发布。</p>
+      <h2>准备发布仓库</h2>
+      <p>以个人主页为例，在你的 GitHub 账号下创建一个名为 <code>USERNAME.github.io</code> 的空仓库，记得把 <code>USERNAME</code> 换成实际的 GitHub 登录名。</p>
+      <h2>提交并推送</h2>
+      <pre><code>git init -b main
+git add .
+git diff --staged
+git commit -m "创建个人博客"
+git remote add origin https://github.com/USERNAME/USERNAME.github.io.git
+git push -u origin main</code></pre>
+      <h2>打开 GitHub Pages</h2>
+      <p>进入该仓库的 Settings → Pages，选择从分支发布，使用 <code>main</code> 和 <code>/(root)</code>。发布完成后，Pages 设置里会显示网址。</p>
+      <p>以后在原有的本地项目里改完文件，执行 <code>git add</code>、<code>git commit</code> 和 <code>git push</code> 就能更新网站。</p>
+    </article>
+  </main>
+  <footer><div class="wrap">Oo 的博客</div></footer>
+</body>
+</html>

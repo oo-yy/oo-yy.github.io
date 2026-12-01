@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>写作台 · Oo 的博客</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="blog.js" defer></script>
+  <script src="write.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">Oo</span> Oo 的博客</a>
+      <nav aria-label="主导航"><a href="index.html#posts">文章</a><a href="write.html" aria-current="page">写作</a></nav>
+      <button class="theme" type="button" data-theme-toggle hidden aria-label="切换至深色模式">月</button>
+    </div>
+  </header>
+  <main class="wrap writing">
+    <h1>写作台</h1>
+    <p class="writing-intro">新建或编辑文章，导入正文，添加图片和附件。</p>
+    <noscript><p>请启用 JavaScript 后使用写作工具。</p></noscript>
+    <section class="writing-panel workspace-panel" aria-label="本地博客">
+      <div class="writing-actions">
+        <button type="button" id="connect-blog" hidden>连接博客文件夹</button>
+        <button type="button" id="new-post">新建文章</button>
+      </div>
+      <label id="existing-posts" hidden>编辑已有文章
+        <select id="post-select"><option value="">选择文章</option></select>
+      </label>
+      <p id="workspace-status" role="status">连接包含 index.html 和 posts 的 personal-blog 文件夹，即可直接读写文章。</p>
+    </section>
+    <div class="writing-layout">
+      <form id="post-form" class="writing-panel">
+        <div class="writing-actions">
+          <label class="file-button">导入 TXT / Markdown<input class="visually-hidden" id="import-text" type="file" accept=".txt,.md,.markdown"></label>
+          <label class="file-button">添加图片或附件<input class="visually-hidden" id="add-media" type="file" accept=".png,.jpg,.jpeg,.gif,.webp,.avif,.pdf,.docx,.txt,.zip" multiple></label>
+        </div>
+        <ul class="media-list" id="attached-media" aria-label="已添加的文件" hidden></ul>
+        <label>标题<input name="title" required maxlength="100"></label>
+        <div class="writing-fields">
+          <label>分类<select name="category" required>
+            <option>问题记录</option><option>实践总结</option><option>开源探索</option>
+            <option>个人项目</option><option>学习笔记</option><option>随笔</option>
+          </select></label>
+          <label>日期<input name="date" type="date" required></label>
+        </div>
+        <label>摘要<input name="summary" maxlength="160" placeholder="选填，留空时从正文提取"></label>
+        <label>标签<input name="keywords" maxlength="160" placeholder="例如 Git、网页、排查"></label>
+        <label>正文<textarea name="body" rows="12" placeholder="空一行分段，可用 Markdown 小标题、粗体、列表和代码块"></textarea></label>
+        <label>文件名<input name="slug" required maxlength="70" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" title="使用小写英文字母、数字和连字符" aria-describedby="slug-help"></label>
+        <p class="writing-help" id="slug-help">已自动填入文件名。也可改成小写英文、数字和连字符。</p>
+        <div class="writing-actions">
+          <button class="writing-primary" type="button" id="save-post" hidden>保存到本地博客</button>
+          <button type="button" id="save-draft">保存草稿</button>
+          <button type="button" id="download-markdown">导出 Markdown</button>
+        </div>
+        <details>
+          <summary>手动导出文件</summary>
+          <p>将文章放入 posts，导出的首页放回博客根目录。新附件可逐个下载，放入根目录的 media 文件夹。</p>
+          <label>当前首页<input id="source-index" type="file" accept=".html,text/html"></label>
+          <div class="writing-actions">
+            <button type="button" id="download-post">下载文章</button>
+            <button type="button" id="download-index">下载更新后的首页</button>
+          </div>
+        </details>
+        <p id="writing-status" role="status"></p>
+      </form>
+      <section class="writing-panel writing-preview" aria-labelledby="preview-heading">
+        <h2 id="preview-heading">文章预览</h2>
+        <article class="article" id="post-preview"></article>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap">Oo 的博客</div></footer>
+</body>
+</html>
